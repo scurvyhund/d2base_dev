@@ -12,16 +12,24 @@ files are token-identical and differ only in indentation.  Verified
 <code>d2b</code> binary over 716 values spanning 0 .. ((2^128)*980936)-1:
 zero differences.</p>
 
+<p><b>Disk footprint:</b> <code>mult_128.h</code> (47&nbsp;MB) and all
+but one binary were removed 2026-08-30, taking this tree from 312&nbsp;MB
+to 47&nbsp;MB.  Everything deleted is regenerable: <code>make</code>
+rebuilds the table and the binary from scratch.  The original
+hand-assembled table &mdash; the one copy that is <i>not</i> reproducible,
+since the generator emits the corrected version &mdash; is archived at
+<code>../_archive/</code>.</p>
+
 <p><b>Binaries in this directory:</b><br/>
 &nbsp;&nbsp;<code>latest-test</code> &mdash; what <code>~/bin/d2b</code>
 points to.  Reproducible from either source.<br/>
 &nbsp;&nbsp;<code>d2base</code>, <code>d2b-test</code> &mdash; same
 behaviour, built with different gcc generations.<br/>
-&nbsp;&nbsp;<code>latest</code> &mdash; <b>stale.</b>  Built with gcc 13.3.1;
-no source on disk reproduces it.  Numerically correct, but pads hex to a
-fixed 36 digits where the current program uses 32 (below 2^128) or 64
-(at/above).  Cosmetic only.  Note the GNUmakefile still writes to this
-name.</p>
+&nbsp;&nbsp;<code>latest</code> &mdash; <b>deleted 2026-08-30.</b>  It was
+a stale gcc-13.3.1 build that no source on disk reproduced; numerically
+correct, but padding hex to a fixed 36 digits where the current program
+uses 32 (below 2^128) or 64 (at/above).  <code>make latest</code>
+rebuilds the name from <code>d2base.c</code>.</p>
 
 <hr/>
 
