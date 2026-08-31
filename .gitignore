@@ -25,3 +25,7 @@ README.html
 *.txt.bak
 d2h/d2h-256/d2h-256
 d2h/d2h-256/bkup/d2h_256
+
+# not source: a saved web page and a session screenshot
+d2h/linux-udev.html
+d2h/claude-d2h.png
