@@ -1,0 +1,29 @@
+# Line endings: normalize to LF in the repo, checkout native.
+* text=auto
+
+# Language classification (GitHub Linguist).
+#
+# Unlike bigdec2hex, this repo already reports as C -- d2base.c and
+# latest-test.c dominate by byte count.  These rules keep it that way
+# as the tree grows, rather than fixing a present misclassification.
+
+# The test harness is a test harness, not a Shell project.  Same call
+# as bigdec2hex, where the script had grown larger than the program and
+# the repo stopped appearing under `language:c`.  Still highlighted as
+# Shell; just not counted.
+d2h/test-d2h.sh linguist-detectable=false
+
+# .h here is C, never C++.
+*.c linguist-language=C
+*.h linguist-language=C
+
+# d2h-256/bkup/ is a backup copy of its parent directory: three of its
+# four files are byte-identical, and d2h-256bit.c differs only in
+# int-vs-size_t on strlen.  Counting it double-weights that one file.
+d2h/d2h-256/bkup/** linguist-vendored=true
+
+# gen_mult_128.py stays detectable on purpose -- it is not a helper
+# script, it generates the 47 MB mult_128.h the program is built on.
+
+# Do not attempt to diff the archive.
+*.zip binary
