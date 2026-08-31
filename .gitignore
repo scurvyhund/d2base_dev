@@ -1,0 +1,27 @@
+# --- generated data table (47 MB) ---------------------------------
+# Rebuild with:  ./gen_mult_128.py > mult_128.h
+mult_128.h
+mult_128.h.orig-*.gz
+
+# --- build artifacts ----------------------------------------------
+# The binaries are ~44 MB each because they embed mult_128.h.
+latest
+latest-test
+d2base
+d2b-test
+ctool
+txt2makrup
+d2h/d2h
+d2h/d2hach
+*.o
+*.bak-*
+tags
+
+# --- test logs ----------------------------------------------------
+*.log
+
+# --- generated/derived docs ---------------------------------------
+README.html
+*.txt.bak
+d2h/d2h-256/d2h-256
+d2h/d2h-256/bkup/d2h_256
